@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Summary</title>
+</head>
+<body>
+    <script>
+        const student = {
+            name: "Trần Đăng Việt",
+            age: 18,
+            listMonhoc: [
+                { subject: "Toán", score: 8 },
+                { subject: "Văn", score: 7 },
+                { subject: "Anh", score: 9 }
+            ]
+        };
+        const getStudentSummary = (student) => {
+            const { name, age, listMonhoc } = student;
+            console.log(`${name} is ${age} years old`);
+            const total = listMonhoc.reduce((sum, mon) => sum + mon.score, 0);
+            const avg = Number((total / listMonhoc.length).toFixed(2));
+            let rank;
+            if (avg >= 8.5) {
+                rank = "Hoc sinh gioi";
+            } else if (avg >= 7) {
+                rank = "Hoc sinh kha";
+            } else if (avg >= 5) {
+                rank = "Hoc sinh trung binh";
+            } else {
+                rank = "Hoc sinh yeu";
+            }
+            console.log(`Average score: ${avg}: ${rank}`);
+            const sorted = [...listMonhoc].sort((a, b) => b.score - a.score);
+            const bestSubject = sorted[0];
+            const weakestSubject = sorted[sorted.length - 1];
+            console.log(`Best subject: ${bestSubject.subject} (${bestSubject.score})`);
+            console.log(`Weakest subject: ${weakestSubject.subject} (${weakestSubject.score})`);
+        };
+        getStudentSummary(student);
+    </script>
+</body>
+</html>

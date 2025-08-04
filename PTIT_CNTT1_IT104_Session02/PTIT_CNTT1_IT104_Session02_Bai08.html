@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    const user = {
+      name: "Anna",
+      age: 30,
+      location: {
+        city: "Da Nang",
+        country: "Viet Nam"
+      },
+      contact: {
+        email: "anna@cute.com",
+        phone: "023456789"
+      },
+      job: {
+        title: "Leader",
+        company: "Tech Corp"
+      }
+    };
+    const displayUserInfo = (user) => {
+      const { name, age, location, contact = {}, job = {} } = user;
+      const { city, country } = location;
+      const { email = "unknown", phone = "unknown" } = contact;
+      const { title = "unknown", company = "unknown" } = job;
+      console.log(`${name} is ${age} years old, lives in ${city}, ${country}, works as ${title} at ${company}, can be contacted via ${email} or ${phone}.`);
+    };
+    displayUserInfo(user);
+  </script>
+</body>
+</html>
